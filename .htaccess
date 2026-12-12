@@ -1,0 +1,37 @@
+# ChocoMarket · Apache (cPanel / hosting compartido)
+Options -Indexes
+
+# Código interno: nunca debe abrirse desde el navegador
+<FilesMatch "^(config|lib|handlers_1|handlers_2|handlers_3|crear_admin|cron_limpieza)\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|md|log|env|ini|bak)$">
+  Require all denied
+</FilesMatch>
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "same-origin"
+  Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=(self)"
+</IfModule>
+
+# Forzar HTTPS (descomenta cuando tu dominio ya tenga certificado SSL)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# El service worker y el manifiesto no deben quedarse viejos en caché
+<FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
+
+# Subida de fotos: 4 fotos en base64 pesan más de 8 MB (valores por defecto de PHP)
+<IfModule mod_php.c>
+  php_value post_max_size 48M
+  php_value upload_max_filesize 48M
+  php_value memory_limit 256M
+</IfModule>

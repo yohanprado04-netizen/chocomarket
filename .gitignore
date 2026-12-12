@@ -1,0 +1,16 @@
+cat > .gitignore << 'EOF'
+# Credenciales: nunca al repositorio
+config.php
+
+# Fotos subidas por usuarios y datos privados
+uploads/
+storage/
+
+# Archivos de herramientas / sistema
+.github/modernize/.runtime/
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+node_modules/
+EOF
