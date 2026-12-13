@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 /* Crea (o promueve) un administrador. SOLO por consola:
- *     php crear_admin.php correo@dominio.com UnaClaveSegura "Nombre del admin"
+ *     php bin/crear_admin.php correo@dominio.com UnaClaveSegura "Nombre del admin"
  * Si el correo ya existe, esa cuenta pasa a ser administrador (y se cambia su clave). */
 if (PHP_SAPI !== 'cli') { http_response_code(403); exit('Solo por consola.'); }
-require __DIR__ . '/lib.php';
+require dirname(__DIR__) . '/lib.php';
 
 [$self, $email, $pass] = array_pad($argv, 3, '');
 $name = $argv[3] ?? 'Administrador';
 $email = norm_email($email);
-if (!valid_email($email) || strlen($pass) < 8) { fwrite(STDERR, "Uso: php crear_admin.php correo@dominio.com ClaveDeAlMenos8 \"Nombre\"\n"); exit(1); }
+if (!valid_email($email) || strlen($pass) < 8) { fwrite(STDERR, "Uso: php bin/crear_admin.php correo@dominio.com ClaveDeAlMenos8 \"Nombre\"\n"); exit(1); }
 if (in_array(strtolower($pass), ['admin123', '12345678', 'password'], true)) { fwrite(STDERR, "Esa clave es demasiado obvia.\n"); exit(1); }
 
 $hash = password_hash($pass, PASSWORD_DEFAULT);

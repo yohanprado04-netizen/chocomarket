@@ -5,6 +5,22 @@ require_once __DIR__ . '/config.php';
 date_default_timezone_set(TIMEZONE);
 mb_internal_encoding('UTF-8');
 
+/* ------------------------------------------------------------ entorno y registro de errores */
+if (!defined('APP_ENV')) define('APP_ENV', 'production');          // development | staging | production
+if (!defined('LOG_DIR')) define('LOG_DIR', __DIR__ . '/storage/logs');
+error_reporting(E_ALL);
+// Nunca se muestran errores en pantalla en la web (romperían el JSON y filtrarían rutas); solo en consola y en desarrollo.
+ini_set('display_errors', (APP_ENV === 'development' && PHP_SAPI === 'cli') ? '1' : '0');
+ini_set('log_errors', '1');
+if (!is_dir(LOG_DIR)) @mkdir(LOG_DIR, 0750, true);
+if (is_dir(LOG_DIR) && is_writable(LOG_DIR)) ini_set('error_log', LOG_DIR . '/php-errors.log');
+// Con esto en true cualquiera podría leer el código de recuperación de otra cuenta: en producción no se arranca.
+if (APP_ENV === 'production' && defined('DEBUG_RETURN_CODE') && DEBUG_RETURN_CODE) {
+  error_log('[choco] CONFIGURACIÓN INSEGURA: DEBUG_RETURN_CODE=true en producción. Cámbialo a false en config.php.');
+  http_response_code(500); header('Content-Type: application/json; charset=utf-8');
+  exit(json_encode(['ok' => false, 'error' => 'Configuración del servidor incompleta'], JSON_UNESCAPED_UNICODE));
+}
+
 const ROOT = __DIR__;
 const UPLOADS = ROOT . '/uploads';   // público (solo imágenes ya re-codificadas)
 const STORAGE = ROOT . '/storage';   // PRIVADO (chat y verificación)

@@ -42,19 +42,34 @@ index.html, style.css      Pantalla principal y estilos
 app.js                     Interfaz de la app
 store.js, db.js            Conexión entre la interfaz y el servidor
 sw.js, manifest.webmanifest  App instalable y notificaciones
+icon-*.png, apple-touch-icon.png, badge-96.png, robots.txt, sitemap.xml
 
 api.php                    Punto de entrada de la API
 lib.php, handlers_*.php    Lógica del servidor
 push.php                   Envío de notificaciones push
 google.php                 Ingreso con Google (opcional)
 
+config.example.php         Plantilla de configuración (copiar a config.php; no se sube)
 database.sql               Tablas y datos iniciales
-config.example.php         Plantilla de configuración
-crear_admin.php            Crea un administrador
-cron_limpieza.php          Limpieza diaria
 generar_vapid.php          Activa las notificaciones push
-conexion-test.php          Diagnóstico de la instalación
+conexion-test.php          Diagnóstico de la instalación (desactivar al terminar)
+
+bin/                       Herramientas de consola (no accesibles desde la web)
+  crear_admin.php            Crea un administrador
+  cron_limpieza.php          Limpieza diaria y rotación del log
+  migrar.php                 Aplica los cambios de base de datos
+  semilla.php                Datos de prueba con volumen (solo desarrollo)
+migrations/                Cambios de base de datos numerados
+docs/                      Documentación (instalación, entornos, planes)
+uploads/, storage/         Fotos y archivos privados (no se versionan)
 ```
+
+## Documentación
+
+- [`docs/INSTALAR.md`](docs/INSTALAR.md): instalación paso a paso en cPanel.
+- [`docs/ENTORNOS.md`](docs/ENTORNOS.md): entornos, registro de errores, migraciones y datos de prueba.
+- [`docs/plan-seguridad-escalabilidad.md`](docs/plan-seguridad-escalabilidad.md): plan por fases de seguridad y escalabilidad.
+- [`docs/plan-conexion-frontend-backend.md`](docs/plan-conexion-frontend-backend.md): cómo se conecta la interfaz con el servidor.
 
 ## Instalación
 
@@ -65,11 +80,11 @@ conexion-test.php          Diagnóstico de la instalación
 5. Abre `https://tudominio.com/conexion-test.php`. Todo debe salir en verde. Después bórralo, o pon `ALLOW_TEST_PAGE = false` en `config.php`.
 6. Crea el primer administrador desde la terminal:
    ```
-   php crear_admin.php correo@dominio.com UnaClaveSegura "Tu nombre"
+   php bin/crear_admin.php correo@dominio.com UnaClaveSegura "Tu nombre"
    ```
 7. Programa una tarea Cron diaria para la limpieza:
    ```
-   /usr/local/bin/php /home/TU_USUARIO/public_html/cron_limpieza.php
+   /usr/local/bin/php /home/TU_USUARIO/public_html/bin/cron_limpieza.php
    ```
 8. Activa el SSL gratuito (AutoSSL) y quita el comentario de la redirección a HTTPS en `.htaccess`.
 

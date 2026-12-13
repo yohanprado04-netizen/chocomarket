@@ -1,16 +1,23 @@
-cat > .gitignore << 'EOF'
-# Credenciales: nunca al repositorio
+# Credenciales y configuración local: NUNCA al repositorio
 config.php
+.env
 
-# Fotos subidas por usuarios y datos privados
-uploads/
-storage/
+# Fotos subidas, chats, documentos de verificación y logs: se ignora el contenido,
+# pero SÍ se versionan los .htaccess / index.html que protegen esas carpetas
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+storage/*
+!storage/.htaccess
+!storage/index.html
 
-# Archivos de herramientas / sistema
+# Herramientas y sistema
 .github/modernize/.runtime/
 .DS_Store
 Thumbs.db
 *.log
 *.bak
 node_modules/
-EOF
+
+# Copias comprimidas del proyecto
+*.zip

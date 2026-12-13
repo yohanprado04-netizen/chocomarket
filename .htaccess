@@ -2,7 +2,7 @@
 Options -Indexes
 
 # Código interno: nunca debe abrirse desde el navegador
-<FilesMatch "^(config|lib|handlers_1|handlers_2|handlers_3|crear_admin|cron_limpieza)\.php$">
+<FilesMatch "^(config|lib|handlers_1|handlers_2|handlers_3)\.php$">
   Require all denied
 </FilesMatch>
 <FilesMatch "\.(sql|md|log|env|ini|bak)$">

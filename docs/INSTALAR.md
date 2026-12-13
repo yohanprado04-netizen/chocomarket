@@ -14,8 +14,8 @@ Todos van en la **misma carpeta** donde ya tienes `app.js`, `style.css`, los íc
 | `lib.php`, `handlers_1.php`, `handlers_2.php` | Lógica del servidor |
 | `db.js` | Conexión desde la app (`window.DB`) |
 | `htaccess.txt` | **Renómbralo a `.htaccess`** (protege archivos internos) |
-| `crear_admin.php` | Crea el primer administrador (solo consola) |
-| `cron_limpieza.php` | Limpieza diaria (solo consola) |
+| `bin/crear_admin.php` | Crea el primer administrador (solo consola) |
+| `bin/cron_limpieza.php` | Limpieza diaria (solo consola) |
 | `conexion-test.php` | Diagnóstico de instalación (**bórralo al terminar**) |
 | `index.html`, `sw.js` | Los de siempre, ya con `db.js` y sin caché de la API |
 
@@ -28,13 +28,13 @@ Todos van en la **misma carpeta** donde ya tienes `app.js`, `style.css`, los íc
 5. **Verificar**: abre `https://tudominio.com/conexion-test.php`. Todo debe salir ✓.
 6. **Primer administrador**. En *Terminal* de cPanel o por SSH:
    ```
-   php crear_admin.php tu-correo@dominio.com UnaClaveSegura "Tu nombre"
+   php bin/crear_admin.php tu-correo@dominio.com UnaClaveSegura "Tu nombre"
    ```
    Si tu hosting no tiene terminal: regístrate normal en la app y, en phpMyAdmin, ejecuta
    `UPDATE users SET role='admin' WHERE email='tu-correo@dominio.com';`
 7. **Borra `conexion-test.php`** (o pon `ALLOW_TEST_PAGE = false`).
 8. **Tarea Cron** (cPanel › *Tareas Cron*, una vez al día):
-   `/usr/local/bin/php /home/TU_USUARIO/public_html/cron_limpieza.php`
+   `/usr/local/bin/php /home/TU_USUARIO/public_html/bin/cron_limpieza.php`
    Rechaza verificaciones de más de 7 días **y borra las fotos de la cédula**.
 9. Activa el **SSL gratuito** (AutoSSL) y descomenta la redirección a HTTPS en `.htaccess`.
 

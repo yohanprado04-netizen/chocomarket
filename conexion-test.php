@@ -31,7 +31,7 @@ if ($pdo) {
     $c = (int)$pdo->query('SELECT COUNT(*) FROM categories')->fetchColumn(); $m = (int)$pdo->query('SELECT COUNT(*) FROM municipalities')->fetchColumn();
     $add("Categorías: $c · Municipios: $m", $c >= 8 && $m >= 30, 'Faltan datos iniciales: vuelve a importar database.sql.');
     $a = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'admin'")->fetchColumn();
-    $add("Administradores: $a", $a >= 1, 'Crea el primero por consola:  php crear_admin.php correo clave "Nombre"', true);
+    $add("Administradores: $a", $a >= 1, 'Crea el primero por consola:  php bin/crear_admin.php correo clave "Nombre"', true);
     $adm = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE email LIKE 'admin@%' AND role = 'admin'")->fetchColumn();
   }
 }
