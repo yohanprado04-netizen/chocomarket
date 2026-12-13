@@ -725,3 +725,18 @@ nav button{flex:0 1 150px;font-size:12px;flex-direction:column}
 #usl .mine small,#vfl .mine small{overflow-wrap:anywhere}
 }
 .cl .sq{margin:0 0 10px}
+
+/* Avisos uno a uno (carrusel horizontal con controles) */
+.avw{position:relative;margin:12px 14px 0}
+.avs{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;scroll-behavior:smooth}
+.avs::-webkit-scrollbar{display:none}
+.avs .av2{flex:0 0 100%;width:100%;min-width:100%;margin:0;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always}
+.avnav{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0 0}
+.avnav .adots{padding:0}
+#avdots button{width:6px;height:6px;padding:0;border:0;border-radius:99px;background:var(--line);cursor:pointer;transition:.3s}
+#avdots button.on{width:18px;background:var(--g)}
+.avbtn{width:24px;height:24px;padding:0;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s,border-color .2s}
+.avbtn:hover{color:var(--g);border-color:var(--g)}
+.avbtn.avnxt svg{transform:rotate(180deg)}
+@media(min-width:600px) and (max-width:899px){.avw{margin-left:28px;margin-right:28px}}
+@media(min-width:900px){.avw{margin:12px 0 0}}

@@ -183,7 +183,7 @@
     let loaded = true;
     await new Promise((ok, no) => {
       const s = document.createElement('script');
-      s.src = 'app.js'; s.onload = ok; s.onerror = () => no(new Error('No se pudo cargar app.js'));
+      s.src = 'app.js?v=5'; s.onload = ok; s.onerror = () => no(new Error('No se pudo cargar app.js'));
       document.body.appendChild(s);
     }).catch(e => {
       loaded = false;

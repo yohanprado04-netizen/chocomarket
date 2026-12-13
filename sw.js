@@ -1,6 +1,6 @@
 /* ChocoMarket · service worker: instalación (PWA), modo sin conexión básico y notificaciones push */
-const V = 'cm-v4';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'db.js', 'store.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'badge-96.png'];
+const V = 'cm-v6';
+const SHELL = ['./', 'index.html', 'style.css?v=5', 'app.js?v=5', 'db.js?v=5', 'store.js?v=5', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'badge-96.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
